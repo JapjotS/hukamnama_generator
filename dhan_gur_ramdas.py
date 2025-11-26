@@ -11,10 +11,9 @@ os.environ["TESSDATA_PREFIX"] = r"C:\Program Files\Tesseract-OCR\tessdata"
 pdf_path = r"sggs.pdf"
 doc = fitz.open(pdf_path)
 
-# Random Ang
 page_num = random.randint(1, 1430)
 pix = doc.load_page(page_num).get_pixmap(dpi=300)
-image_path = f"C:\\CODING\\hukamnama_page_{page_num+1}.png"
+image_path = f"hukamnama_page_{page_num+1}.png"
 pix.save(image_path)
 
 # OCR
@@ -36,8 +35,6 @@ capture = False
 for line in lines:
     if not capture:
         if any(key.replace(" ", "") in line.replace(" ", "") for key in start_keywords):
-            # This if statement checks if the current line contains any of the start keywords
-            # If it does, it indicates the beginning of a new Hukamnama section
             capture = True
             hukamnama.append(line)
     else:
